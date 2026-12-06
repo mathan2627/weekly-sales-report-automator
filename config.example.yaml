@@ -1,0 +1,28 @@
+# Weekly Sales Report Automator - example configuration
+# Paths are relative to this file.
+
+input_dir: sample_data          # folder with your CSV / XLSX exports
+output_dir: output              # where the report, charts and run.log are written
+report_name: weekly_sales_report
+currency_symbol: "₹"
+top_products: 5
+
+# Which files to read from input_dir
+file_patterns:
+  - "*.csv"
+  - "*.xlsx"
+
+# Date formats to try, in order (Python strftime codes).
+# Real Excel date cells are read directly and don't need a format.
+date_formats:
+  - "%Y-%m-%d"
+  - "%d/%m/%Y"
+  - "%d-%m-%Y"
+  - "%b %d, %Y"
+  - "%d %b %Y"
+
+# Extra column names used by your systems -> standard name.
+# Standard names: order_id, order_date, region, product, quantity, unit_price, total
+column_aliases:
+  "invoice no": order_id
+  "customer region": region
